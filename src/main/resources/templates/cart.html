@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ Hàng</title>
+</head>
+<body>
+    <h1>Giỏ Hàng của bạn</h1>
+
+    <!-- Thông báo lỗi hoặc thành công -->
+    <div th:if="${errorMessage}" style="color: red; margin-bottom: 20px;">
+        <strong>Lỗi:</strong> <span th:text="${errorMessage}"></span>
+    </div>
+    <div th:if="${successMessage}" style="color: green; margin-bottom: 20px;">
+        <strong>Thành công:</strong> <span th:text="${successMessage}"></span>
+    </div>
+
+    <form th:action="@{/cart/apply-voucher}" method="post">
+        <!-- Mock userId -->
+        <input type="hidden" name="userId" value="1" />
+
+        <label for="code">Nhập mã giảm giá:</label>
+        <input type="text" id="code" name="code" required />
+
+        <button type="submit">Áp dụng mã</button>
+    </form>
+</body>
+</html>
